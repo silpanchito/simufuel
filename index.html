@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimuFuel — Simulador de Abastecimiento de Carburantes</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+  <!-- Iconos y fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⛽</span>
+        <span class="logo-text">SimuFuel</span>
+      </div>
+      <nav class="nav-principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#contexto">Contexto</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#casos">Casos de Estudio</a>
+        <a href="#conclusiones">Conclusiones</a>
+      </nav>
+      <!-- Botón hamburguesa para móvil -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="seccion-inicio">
+      <div class="inicio-bg-grid"></div>
+      <div class="inicio-contenido">
+        <div class="badge-tag">PROGRAMACIÓN WEB I — DESAFÍO FINAL</div>
+        <h1 class="titulo-principal">
+          Simulador de<br/>
+          <span class="titulo-acento">Abastecimiento</span><br/>
+          de Carburantes
+        </h1>
+        <p class="subtitulo">
+          Calcula cuántos días durará la reserva de una estación de servicio 
+          según el consumo diario, el reabastecimiento y el nivel crítico de alerta.
+        </p>
+        <div class="inicio-btns">
+          <a href="#simulador" class="btn-principal">Ir al Simulador →</a>
+          <a href="#casos" class="btn-secundario">Ver Casos de Estudio</a>
+        </div>
+        <!-- Indicadores de estado en tiempo real (decorativos) -->
+        <div class="indicadores-hero">
+          <div class="indicador">
+            <span class="ind-label">Estado del sistema</span>
+            <span class="ind-valor verde" id="estadoHero">NORMAL</span>
+          </div>
+          <div class="indicador">
+            <span class="ind-label">Reserva actual</span>
+            <span class="ind-valor" id="reservaHero">— litros</span>
+          </div>
+          <div class="indicador">
+            <span class="ind-label">Días restantes</span>
+            <span class="ind-valor" id="diasHero">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contexto" class="seccion-contexto">
+      <div class="container">
+        <div class="seccion-header">
+          <span class="etiqueta-seccion">/ CONTEXTO /</span>
+          <h2>La situación actual</h2>
+        </div>
+        <div class="contexto-grid">
+          <article class="contexto-card">
+            <div class="card-icono">🛢️</div>
+            <h3>Reservas limitadas</h3>
+            <p>
+              Las estaciones de servicio cuentan con tanques de almacenamiento de 
+              capacidad fija. Cuando el consumo supera el reabastecimiento, 
+              la reserva disminuye día a día.
+            </p>
+          </article>
+          <article class="contexto-card">
+            <div class="card-icono">📉</div>
+            <h3>Consumo vs. Reabastecimiento</h3>
+            <p>
+              Si el consumo diario es mayor al reabastecimiento, el saldo 
+              disminuye. Este simulador calcula exactamente cuándo se alcanzará 
+              el nivel crítico.
+            </p>
+          </article>
+          <article class="contexto-card">
+            <div class="card-icono">🚨</div>
+            <h3>Nivel crítico de alerta</h3>
+            <p>
+              El nivel crítico es el umbral mínimo de reserva que no debe 
+              cruzarse. Cuando se alcanza, la estación debe detener ventas 
+              o solicitar abastecimiento urgente.
+            </p>
+          </article>
+          <article class="contexto-card">
+            <div class="card-icono">📊</div>
+            <h3>Modelo matemático</h3>
+            <p>
+              La fórmula base es simple:<br/>
+              <code>Reserva(día) = Reserva(día-1) + Reabastecimiento - Consumo</code><br/>
+              Iteramos este cálculo día a día hasta el nivel crítico.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador" class="seccion-simulador">
+      <div class="container">
+        <div class="seccion-header">
+          <span class="etiqueta-seccion">/ SIMULADOR /</span>
+          <h2>Ingresa los datos</h2>
+        </div>
+
+        <div class="simulador-wrapper">
+
+          <div class="formulario-panel">
+            <h3 class="panel-titulo">⚙️ Parámetros del sistema</h3>
+
+            <div class="campo-grupo">
+              <label for="reservaInicial">Reserva inicial (litros)</label>
+              <input type="number" id="reservaInicial" placeholder="ej: 10000" min="0" />
+              <span class="campo-ayuda">Cantidad total de carburante disponible al inicio</span>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="consumoDiario">Consumo diario (litros/día)</label>
+              <input type="number" id="consumoDiario" placeholder="ej: 1200" min="0" />
+              <span class="campo-ayuda">Litros que se despachan en promedio cada día</span>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="reabastecimiento">Reabastecimiento diario (litros/día)</label>
+              <input type="number" id="reabastecimiento" placeholder="ej: 300" min="0" />
+              <span class="campo-ayuda">Litros que se reciben de reposición cada día</span>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="nivelCritico">Nivel crítico (litros)</label>
+              <input type="number" id="nivelCritico" placeholder="ej: 2000" min="0" />
+              <span class="campo-ayuda">Umbral mínimo de alerta antes de agotarse</span>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="consumoAlto">Consumo alto (litros/día) <span class="opcional">[opcional]</span></label>
+              <input type="number" id="consumoAlto" placeholder="ej: 1800" min="0" />
+              <span class="campo-ayuda">Para comparar con un escenario de consumo elevado</span>
+            </div>
+
+            <div class="botones-form">
+              <button class="btn-calcular" id="btnCalcular" onclick="calcularSimulacion()">
+                ▶ Calcular simulación
+              </button>
+              <button class="btn-limpiar" onclick="limpiarFormulario()">
+                ✕ Limpiar
+              </button>
+            </div>
+
+            <div id="mensajeError" class="mensaje-error oculto"></div>
+          </div>
+
+          <div class="resultados-rapidos" id="resultadosRapidos">
+            <h3 class="panel-titulo">📋 Resumen del análisis</h3>
+            <div id="resumenContenido" class="resumen-placeholder">
+              <p>⬅️ Ingresa los datos y presiona<br/><strong>Calcular simulación</strong></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="resultados" class="seccion-resultados">
+      <div class="container">
+        <div class="seccion-header">
+          <span class="etiqueta-seccion">/ RESULTADOS /</span>
+          <h2>Proyección día a día</h2>
+        </div>
+
+        <div class="metricas-grid" id="metricasGrid">
+          <div class="metrica-card" id="metricaDias">
+            <span class="metrica-icono">📅</span>
+            <span class="metrica-numero" id="valorDias">—</span>
+            <span class="metrica-label">Días hasta nivel crítico</span>
+          </div>
+          <div class="metrica-card" id="metricaReservaFinal">
+            <span class="metrica-icono">🛢️</span>
+            <span class="metrica-numero" id="valorReservaFinal">—</span>
+            <span class="metrica-label">Reserva al día crítico (L)</span>
+          </div>
+          <div class="metrica-card" id="metricaNeto">
+            <span class="metrica-icono">⚖️</span>
+            <span class="metrica-numero" id="valorNeto">—</span>
+            <span class="metrica-label">Balance neto diario (L)</span>
+          </div>
+          <div class="metrica-card" id="metricaEstado">
+            <span class="metrica-icono">🚦</span>
+            <span class="metrica-numero" id="valorEstado">—</span>
+            <span class="metrica-label">Estado del sistema</span>
+          </div>
+        </div>
+
+        <div class="barra-reserva-contenedor" id="barraContenedor">
+          <div class="barra-reserva-header">
+            <span>Reserva actual</span>
+            <span id="porcentajeReserva">—%</span>
+          </div>
+          <div class="barra-reserva-fondo">
+            <div class="barra-reserva-relleno" id="barraRelleno"></div>
+            <div class="barra-critico" id="barraCritico"></div>
+          </div>
+          <div class="barra-leyenda">
+            <span>0</span>
+            <span class="leyenda-critico" id="leyendaCritico">Nivel crítico</span>
+            <span id="leyendaMax">—</span>
+          </div>
+        </div>
+
+        <div class="tabla-contenedor" id="tablaContenedor">
+          <h3 class="tabla-titulo">Proyección diaria de reservas</h3>
+          <div class="tabla-scroll">
+            <table id="tablaProyeccion">
+              <thead>
+                <tr>
+                  <th>Día</th>
+                  <th>Reserva inicio (L)</th>
+                  <th>Reabastecimiento (L)</th>
+                  <th>Consumo normal (L)</th>
+                  <th>Reserva final (L)</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tablaBody">
+                <tr>
+                  <td colspan="6" class="tabla-vacia">Los resultados aparecerán aquí después de calcular</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="comparacion-panel" id="comparacionPanel">
+        </div>
+
+      </div>
+    </section>
+
+    <section id="casos" class="seccion-casos">
+      <div class="container">
+        <div class="seccion-header">
+          <span class="etiqueta-seccion">/ CASOS DE ESTUDIO /</span>
+          <h2>Prueba el simulador con datos reales</h2>
+          <p class="seccion-desc">Haz clic en cualquier caso para cargar los datos automáticamente y ver los resultados.</p>
+        </div>
+
+        <div class="casos-grid">
+
+          <article class="caso-card" onclick="cargarCaso(1)">
+            <div class="caso-numero">CASO 01</div>
+            <h3>Reserva estándar en crisis</h3>
+            <p>Escenario del documento de referencia. El consumo supera ampliamente al reabastecimiento.</p>
+            <div class="caso-datos">
+              <div class="caso-dato"><span>Reserva inicial</span><strong>10,000 L</strong></div>
+              <div class="caso-dato"><span>Consumo diario</span><strong>1,200 L</strong></div>
+              <div class="caso-dato"><span>Reabastecimiento</span><strong>300 L/día</strong></div>
+              <div class="caso-dato"><span>Nivel crítico</span><strong>2,000 L</strong></div>
+            </div>
+            <div class="caso-btn">▶ Cargar este caso</div>
+          </article>
+
+          <article class="caso-card" onclick="cargarCaso(2)">
+            <div class="caso-numero">CASO 02</div>
+            <h3>Bloqueo total de abastecimiento</h3>
+            <p>Sin reabastecimiento externo. ¿Cuánto dura la reserva con consumo normal?</p>
+            <div class="caso-datos">
+              <div class="caso-dato"><span>Reserva inicial</span><strong>5,000 L</strong></div>
+              <div class="caso-dato"><span>Consumo diario</span><strong>800 L</strong></div>
+              <div class="caso-dato"><span>Reabastecimiento</span><strong>0 L/día</strong></div>
+              <div class="caso-dato"><span>Nivel crítico</span><strong>1,000 L</strong></div>
+            </div>
+            <div class="caso-btn">▶ Cargar este caso</div>
+          </article>
+
+          <article class="caso-card" onclick="cargarCaso(3)">
+            <div class="caso-numero">CASO 03</div>
+            <h3>Reabastecimiento equilibrado</h3>
+            <p>El reabastecimiento casi iguala al consumo. ¿El sistema se sostiene?</p>
+            <div class="caso-datos">
+              <div class="caso-dato"><span>Reserva inicial</span><strong>8,000 L</strong></div>
+              <div class="caso-dato"><span>Consumo diario</span><strong>1,000 L</strong></div>
+              <div class="caso-dato"><span>Reabastecimiento</span><strong>950 L/día</strong></div>
+              <div class="caso-dato"><span>Nivel crítico</span><strong>1,500 L</strong></div>
+            </div>
+            <div class="caso-btn">▶ Cargar este caso</div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+    <section id="conclusiones" class="seccion-conclusiones">
+      <div class="container">
+        <div class="seccion-header">
+          <span class="etiqueta-seccion">/ CONCLUSIONES /</span>
+          <h2>Lo que aprendimos</h2>
+        </div>
+        <div class="conclusiones-grid">
+          <div class="conclusion-item">
+            <span class="conclusion-num">01</span>
+            <div>
+              <h4>Modelos matemáticos en el mundo real</h4>
+              <p>Una simple fórmula de resta iterativa puede representar con gran precisión cómo evoluciona una reserva de recursos a lo largo del tiempo.</p>
+            </div>
+          </div>
+          <div class="conclusion-item">
+            <span class="conclusion-num">02</span>
+            <div>
+              <h4>JavaScript y el DOM</h4>
+              <p>El manejo del DOM permite capturar datos del usuario y transformar una página estática en una herramienta de análisis interactiva en tiempo real.</p>
+            </div>
+          </div>
+          <div class="conclusion-item">
+            <span class="conclusion-num">03</span>
+            <div>
+              <h4>Toma de decisiones informada</h4>
+              <p>Visualizar la proyección día a día permite a los administradores anticipar la escasez y actuar antes de que la situación sea crítica.</p>
+            </div>
+          </div>
+          <div class="conclusion-item">
+            <span class="conclusion-num">04</span>
+            <div>
+              <h4>Diseño responsivo</h4>
+              <p>Una herramienta útil debe funcionar en cualquier dispositivo: computadora, tablet o celular, para que cualquier persona pueda acceder a ella.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <span>⛽ SimuFuel</span>
+        <p>Simulador de Abastecimiento de Carburantes</p>
+      </div>
+      <div class="footer-info">
+        <p><strong>Materia:</strong> Programación Web I</p>
+        <p><strong>Universidad:</strong> UMSA — Facultad de Ciencias Puras y Naturales</p>
+        <p><strong>Escenario:</strong> A — Simulador de abastecimiento de carburantes</p>
+      </div>
+      <div class="footer-creditos">
+        <p class="credito-anio">2025</p>
+      </div>
+    </div>
+    <div class="footer-barra"></div>
+  </footer>
+
+  <script src="js/script.js"></script>
+
+</body>
+</html>
