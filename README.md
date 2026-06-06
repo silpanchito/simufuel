@@ -3,7 +3,6 @@
 **Materia:** Programación Web I  
 **Universidad:** UMSA — Facultad de Ciencias Puras y Naturales  
 **Escenario:** A — Simulador de abastecimiento de carburantes  
-**Estudiante:** [Tu nombre aquí]
 
 ---
 
@@ -123,8 +122,8 @@ O hacer clic en cualquier **Caso de Estudio** para cargar datos predefinidos aut
 
 ## 🔗 Enlaces
 
-- **Página publicada:** [Tu enlace de GitHub Pages aquí]
-- **Repositorio Git:** [Tu enlace de GitHub aquí]
+- **Página publicada:** https://silpanchito.github.io/simufuel/
+- **Repositorio Git:** https://github.com/silpanchito/simufuel
 
 ---
 
